@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
   GPU particle planet.
   Every particle has a home position (planet shell, atmosphere, tilted ring, a few stray stars).
   A GPGPU simulation (two float textures: position and velocity) pulls each particle home with a spring
-  and pushes it away from the cursor ray. Displaced particles heat up (magenta to amber) and drift back.
+  and pushes it away from the cursor ray. Displaced particles heat up (violet to chartreuse) and drift back.
 
   Count adapts to the device: 1024 x 1024 = 1,048,576 on capable desktops, 512 x 512 = 262,144 elsewhere.
 */
@@ -78,11 +78,11 @@ const POINTS_VERT = /* glsl */ `
 
     float disp = clamp(length(p.xyz - home.xyz) * 1.2, 0.0, 1.0);
 
-    // thermal ramp: cold particles are blue-violet, disturbed ones heat up through magenta to amber
-    vec3 coldDeep = vec3(0.23, 0.29, 1.0);
-    vec3 coldPale = vec3(0.74, 0.77, 1.0);
-    vec3 magenta  = vec3(0.88, 0.27, 0.48);
-    vec3 amber    = vec3(1.0, 0.71, 0.28);
+    // cold particles are ink violet; disturbed ones heat through electric violet to chartreuse
+    vec3 coldDeep = vec3(0.36, 0.27, 0.92);
+    vec3 coldPale = vec3(0.84, 0.81, 1.0);
+    vec3 magenta  = vec3(0.70, 0.45, 1.0);
+    vec3 amber    = vec3(0.80, 0.96, 0.36);
 
     float light = 1.0;
     if (kind < 0.5) {

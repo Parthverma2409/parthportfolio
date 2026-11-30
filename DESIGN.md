@@ -4,27 +4,31 @@ How this site is put together, so you can change it without breaking the look.
 
 ## Idea
 
-A thermal camera pointed at AI agents. The page is cold (navy, periwinkle) until something deserves attention, and then it gets hot (amber). The planet on the home page works the same way: particles are cold blue until your cursor disturbs them, then they heat through magenta to amber and cool back down.
+Ink and signal. The page is violet-tinted ink, quiet and structural, and chartreuse is the signal: it marks the one thing on screen that matters. The planet works the same way: particles sit cold and violet until your cursor disturbs them, then they heat through electric violet to chartreuse and settle back.
 
-Rule of thumb: if you reach for amber, ask "is this the one thing on screen that should be hot?"
+Rule of thumb: if you reach for chartreuse, ask "is this the one thing on screen that should light up?" Everything else is violet or grey.
+
+Depth comes from three quiet layers: a very fine film grain over the whole page, a soft violet light at the top of every page, and a dot grid behind page titles.
 
 ## Colour tokens (`src/app/globals.css`, `:root`)
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#0d1120` | Page background (night navy, never pure black) |
-| `--surface` | `#141a2e` | Tables, cards, hover rows |
-| `--surface-2` | `#1a2140` | Hover on surfaces |
-| `--line` / `--line-2` | periwinkle at 14% / 26% | Rules and borders |
-| `--text` | `#eceff8` | Headings, key text |
-| `--text-2` | `#bcc3dc` | Body copy |
-| `--muted` | `#8a93b4` | Labels, meta (passes AA on `--bg`) |
-| `--accent` | `#ffb547` | Heat. Primary button, active nav, results, links in prose |
-| `--cold` | `#8d9bff` | "In progress" status, research-question markers |
-| `--hot` | `#ff5d73` | Only for failures and leaks |
-| `--pass` | `#6fdcb0` | Only for passes and "shipped" |
+| `--bg` | `#08070d` | Page background (ink with a violet undertone, never pure black) |
+| `--surface` | `#110f1a` | Tables, cards, hover rows |
+| `--surface-2` | `#181524` | Hover on surfaces |
+| `--line` / `--line-2` | violet at 11% / 22% | Rules and borders |
+| `--text` | `#efedf6` | Headings, key text |
+| `--text-2` | `#c4c0d6` | Body copy |
+| `--muted` | `#8f8aa8` | Labels, meta (passes AA on `--bg`) |
+| `--accent` | `#c8f25a` | Signal. Primary button, active nav, results, newest log entry, section ticks |
+| `--accent-2` | `#dcff80` | Hover on the primary button |
+| `--cold` | `#a08bff` | Links, "in progress", research-question markers, timeline dots |
+| `--cold-deep` | `#5b45d6` | Background light at the top of pages |
+| `--hot` | `#ff6b7a` | Only for failures and leaks |
+| `--pass` | `#7fe0b0` | Only for passes and "shipped" |
 
-Particle colours live in the vertex shader in `src/components/ParticleField.jsx` (`coldDeep`, `coldPale`, `magenta`, `amber`).
+Particle colours live in the vertex shader in `src/components/ParticleField.jsx`.
 
 ## Type
 
