@@ -45,7 +45,18 @@ export default function RunReplay() {
   const [run, setRun] = useState(0);
   const timer = useRef(null);
 
+  const box = useRef(null);
+  const [seen, setSeen] = useState(false);
+
+  // only start once the terminal is on screen
   useEffect(() => {
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold: 0.3 });
+    if (box.current) io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!seen) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       setShown(LINES.length);
@@ -63,12 +74,12 @@ export default function RunReplay() {
     };
     timer.current = setTimeout(step, 650);
     return () => clearTimeout(timer.current);
-  }, [run]);
+  }, [run, seen]);
 
   const done = shown >= LINES.length;
 
   return (
-    <figure className="term" aria-label="Replay of an rls run against its deliberately vulnerable test app">
+    <figure ref={box} className="term" aria-label="Replay of an rls run against its deliberately vulnerable test app">
       <div className="term-bar">
         <span className="term-title">~/rls  verify --fixture vuln-app</span>
         <button

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import ParticleField from "@/components/ParticleField";
 import Clock from "@/components/Clock";
 import { now, person } from "@/data/site";
@@ -37,22 +38,22 @@ export default function Hero() {
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="prompt">
-            <span className="lime">&gt;</span> whoami<span className="caret" aria-hidden="true" />
+            <span className="accent">&gt;</span> whoami<span className="caret" aria-hidden="true" />
           </p>
           <h1 id="hero-h" className="hero-h">
-            I build AI agents, and the tests that catch them <span className="lime">lying.</span>
+            I build AI agents, and the tests that catch them <span className="accent">lying.</span>
           </h1>
           <p className="hero-sub">
             CS undergrad at VIT Chennai, class of 2028. I build agents, then the harness that checks whether they actually did
             the job or only said they did.
           </p>
           <div className="hero-cta">
-            <a className="btn btn-lime" href="#work">
+            <Link className="btn btn-accent" href="/work">
               See the work
-            </a>
-            <a className="btn btn-ghost" href="#contact">
+            </Link>
+            <Link className="btn btn-ghost" href="/contact">
               Get in touch
-            </a>
+            </Link>
           </div>
         </div>
 

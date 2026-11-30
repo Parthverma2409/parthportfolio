@@ -1,13 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // The old site had separate pages; send any saved links to the matching section.
+  // Old links from the previous site.
   async redirects() {
-    return [
-      { source: "/about", destination: "/#log", permanent: true },
-      { source: "/skills", destination: "/#log", permanent: true },
-      { source: "/projects", destination: "/#work", permanent: true },
-      { source: "/contact", destination: "/#contact", permanent: true },
-    ];
+    return [{ source: "/skills", destination: "/about", permanent: true }];
   },
 };
 

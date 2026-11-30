@@ -26,25 +26,25 @@ export const results = [
     subject: "rls",
     result: "10 of 12 repos",
     detail: "Real RLS leaks confirmed by a live exploit and a fix PR opened, from the first 12 developers on the GitHub App",
-    href: "#rls",
+    href: "/work/rls",
   },
   {
     subject: "Thirukkural reels",
     result: "108 of 108",
     detail: "Hindi reels delivered on deadline; 100 of them dubbed in one unattended overnight run on a laptop GPU",
-    href: "#thirukkural",
+    href: "/work/thirukkural",
   },
   {
     subject: "iStudio",
     result: "FID 78",
     detail: "Production checkpoint of a Stable Diffusion and DreamBooth face generation pipeline",
-    href: "#log",
+    href: "/about",
   },
   {
     subject: "gemini-cli",
     result: "3 agent evals",
     detail: "Behavioural evals for subagent delegation in Google's Gemini CLI, PR #23879, passed code review and CI",
-    href: "#forge-bench",
+    href: "/work/forge-bench",
   },
 ];
 

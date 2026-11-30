@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
   GPU particle planet.
   Every particle has a home position (planet shell, atmosphere, tilted ring, a few stray stars).
   A GPGPU simulation (two float textures: position and velocity) pulls each particle home with a spring
-  and pushes it away from the cursor ray. Displaced particles glow lime and drift back.
+  and pushes it away from the cursor ray. Displaced particles heat up (magenta to amber) and drift back.
 
   Count adapts to the device: 1024 x 1024 = 1,048,576 on capable desktops, 512 x 512 = 262,144 elsewhere.
 */
@@ -78,9 +78,11 @@ const POINTS_VERT = /* glsl */ `
 
     float disp = clamp(length(p.xyz - home.xyz) * 1.2, 0.0, 1.0);
 
-    vec3 violet = vec3(0.54, 0.42, 1.0);
-    vec3 pale   = vec3(0.80, 0.80, 0.95);
-    vec3 lime   = vec3(0.72, 0.96, 0.24);
+    // thermal ramp: cold particles are blue-violet, disturbed ones heat up through magenta to amber
+    vec3 coldDeep = vec3(0.23, 0.29, 1.0);
+    vec3 coldPale = vec3(0.74, 0.77, 1.0);
+    vec3 magenta  = vec3(0.88, 0.27, 0.48);
+    vec3 amber    = vec3(1.0, 0.71, 0.28);
 
     float light = 1.0;
     if (kind < 0.5) {
@@ -94,10 +96,12 @@ const POINTS_VERT = /* glsl */ `
       light = 0.5;
     }
 
-    vec3 base = mix(violet, pale, seed * seed);
-    if (kind > 1.5 && kind < 2.5) base = mix(violet, lime, 0.15 + 0.25 * seed);
+    vec3 base = mix(coldDeep, coldPale, seed * seed);
+    if (kind > 1.5 && kind < 2.5) base = mix(coldDeep, coldPale, 0.35 + 0.3 * seed);
     vec3 lit = base * (0.12 + 0.95 * light);
-    vColor = mix(lit, mix(lit, lime, 0.55) * 1.15, smoothstep(0.08, 0.6, disp));
+    float heat = smoothstep(0.06, 0.6, disp);
+    vec3 hot = mix(magenta, amber, smoothstep(0.35, 0.9, disp));
+    vColor = mix(lit, hot * 1.1, heat * 0.85);
     vAlpha = (kind > 2.5) ? 0.6 : 1.0;
 
     gl_PointSize = uSize * uPixelRatio * (9.0 / -mv.z) * (kind > 2.5 ? 1.6 : 1.0) * (1.0 + disp * 0.35);
