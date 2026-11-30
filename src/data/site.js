@@ -7,6 +7,7 @@ export const person = {
   github: "https://github.com/Parthverma2409",
   linkedin: "https://www.linkedin.com/in/parth-verma-679aaa327",
   location: "VIT Chennai, India",
+  coords: "12.8406° N, 80.1534° E",
   updated: "30 Nov 2026",
   intro:
     "CS undergrad at VIT Chennai, class of 2028. Most of what I build comes back to one question: did the agent actually do the job, or did it only say it did?",
@@ -176,3 +177,14 @@ export const stack = [
   ["Realtime", "LiveKit, WebRTC, Supabase Realtime"],
   ["ML", "PyTorch, Stable Diffusion, LoRA and DreamBooth, Whisper"],
 ];
+
+// Hero terminal: each claim with its evidence, checked off one by one.
+export const claims = [
+  ["rls", "10 / 12 repos", "#rls"],
+  ["Thirukkural", "108 / 108 reels", "#thirukkural"],
+  ["iStudio", "FID 78", "#log"],
+  ["mxRaven", "3 PRs merged", "#log"],
+  ["gemini-cli", "3 evals passed", "#forge-bench"],
+];
+
+export const tools = ["Python", "TypeScript", "Next.js", "React", "Supabase", "Postgres", "FastAPI", "DSPy", "Docker", "LiveKit", "PyTorch", "three.js"];

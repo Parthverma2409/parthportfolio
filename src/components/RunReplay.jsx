@@ -70,7 +70,7 @@ export default function RunReplay() {
   return (
     <figure className="term" aria-label="Replay of an rls run against its deliberately vulnerable test app">
       <div className="term-bar">
-        <span className="term-title">rls run, vuln-app fixture</span>
+        <span className="term-title">~/rls  verify --fixture vuln-app</span>
         <button
           type="button"
           className="term-btn"

@@ -13,7 +13,8 @@
     "geist": "^1.9.2",
     "next": "^16.2.1",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.5",
