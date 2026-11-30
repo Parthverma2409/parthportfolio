@@ -4,6 +4,6 @@ export default function robots() {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://parthverma.dev/sitemap.xml",
+    sitemap: "https://parthportfolio-alpha.vercel.app/sitemap.xml",
   };
 }
