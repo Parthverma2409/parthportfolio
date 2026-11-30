@@ -34,8 +34,14 @@ const VELOCITY_SHADER = /* glsl */ `
     float t = dot(w, uRayDir);
     vec3 d = pos - (uRayOrigin + uRayDir * t);
     float dist = length(d);
-    float falloff = 1.0 - smoothstep(0.0, uRadius, dist);
-    vel += (d / max(dist, 1e-4)) * falloff * falloff * uStrength * uActive;
+    // ragged edge: each particle feels the cursor a little differently
+    float seed = texture2D(texturePosition, uv).w;
+    float r = uRadius * (0.65 + 0.7 * seed);
+    float falloff = 1.0 - smoothstep(0.0, r, dist);
+    falloff *= falloff;
+    vec3 away = d / max(dist, 1e-4);
+    vec3 swirl = normalize(cross(uRayDir, away) + 1e-4);
+    vel += (away * 0.8 + swirl * 0.45) * falloff * uStrength * uActive * (0.4 + seed);
 
     vel *= uDamping;
     gl_FragColor = vec4(vel, 1.0);
@@ -70,7 +76,7 @@ const POINTS_VERT = /* glsl */ `
     vec4 mv = modelViewMatrix * vec4(p.xyz, 1.0);
     gl_Position = projectionMatrix * mv;
 
-    float disp = clamp(length(p.xyz - home.xyz) * 1.6, 0.0, 1.0);
+    float disp = clamp(length(p.xyz - home.xyz) * 1.2, 0.0, 1.0);
 
     vec3 violet = vec3(0.54, 0.42, 1.0);
     vec3 pale   = vec3(0.80, 0.80, 0.95);
@@ -83,17 +89,18 @@ const POINTS_VERT = /* glsl */ `
     } else if (kind < 1.5) {
       light = 0.45;
     } else if (kind < 2.5) {
-      light = 0.75;
+      light = 0.42;
     } else {
       light = 0.5;
     }
 
     vec3 base = mix(violet, pale, seed * seed);
     if (kind > 1.5 && kind < 2.5) base = mix(violet, lime, 0.15 + 0.25 * seed);
-    vColor = mix(base * (0.12 + 0.95 * light), lime * 1.4, smoothstep(0.03, 0.4, disp));
+    vec3 lit = base * (0.12 + 0.95 * light);
+    vColor = mix(lit, mix(lit, lime, 0.55) * 1.15, smoothstep(0.08, 0.6, disp));
     vAlpha = (kind > 2.5) ? 0.6 : 1.0;
 
-    gl_PointSize = uSize * uPixelRatio * (9.0 / -mv.z) * (kind > 2.5 ? 1.6 : 1.0) * (1.0 + disp * 0.8);
+    gl_PointSize = uSize * uPixelRatio * (9.0 / -mv.z) * (kind > 2.5 ? 1.6 : 1.0) * (1.0 + disp * 0.35);
   }
 `;
 
@@ -246,10 +253,10 @@ export default function ParticleField({ onReady }) {
       vu.uRayOrigin = { value: new THREE.Vector3() };
       vu.uRayDir = { value: new THREE.Vector3(0, 0, -1) };
       vu.uActive = { value: 0 };
-      vu.uRadius = { value: 0.55 };
-      vu.uStrength = { value: 0.045 };
-      vu.uSpring = { value: reduce ? 0.02 : 0.006 };
-      vu.uDamping = { value: 0.9 };
+      vu.uRadius = { value: 0.36 };
+      vu.uStrength = { value: 0.016 };
+      vu.uSpring = { value: reduce ? 0.0045 : 0.006 };
+      vu.uDamping = { value: 0.935 };
 
       const err = gpu.init();
       if (err) {
@@ -352,11 +359,11 @@ export default function ParticleField({ onReady }) {
         if (!reduce) {
           group.rotation.y += dt * 0.06;
           // intro: spring stiffens as the planet assembles
-          vu.uSpring.value = Math.min(0.02, 0.004 + tNow * 0.006);
+          vu.uSpring.value = tNow < 4 ? Math.min(0.02, 0.004 + tNow * 0.006) : Math.max(0.0045, vu.uSpring.value * 0.98);
         }
 
         const active = performance.now() - lastMove < 140 ? 1 : 0;
-        vu.uActive.value += (active - vu.uActive.value) * 0.25;
+        vu.uActive.value += (active - vu.uActive.value) * 0.12;
 
         raycaster.setFromCamera(ndc, camera);
         group.updateMatrixWorld();
@@ -365,7 +372,7 @@ export default function ParticleField({ onReady }) {
         const d = raycaster.ray.direction.clone().transformDirection(inv);
         vu.uRayOrigin.value.copy(o);
         vu.uRayDir.value.copy(d);
-        vu.uRadius.value = 0.55 / group.scale.x;
+        vu.uRadius.value = 0.36 / group.scale.x;
 
         gpu.compute();
         mat.uniforms.tPos.value = gpu.getCurrentRenderTarget(posVar).texture;
