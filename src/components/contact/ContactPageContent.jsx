@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
-import { Send, CheckCircle, Mail, MapPin, Clock, ChevronDown } from "lucide-react";
+import { Send, CheckCircle, Mail, MapPin, Clock, ChevronDown, Briefcase } from "lucide-react";
 
 function MagneticButton({ children, className }) {
   const btnRef = useRef(null);
@@ -78,6 +78,7 @@ const faqs = [
 
 const contactInfo = [
   { icon: Mail, label: "Email", value: "parthverma2409@gmail.com", href: "mailto:parthverma2409@gmail.com" },
+  { icon: Briefcase, label: "LinkedIn", value: "parthverma2409", href: "https://www.linkedin.com/in/parthverma2409" },
   { icon: MapPin, label: "Location", value: "India", href: null },
   { icon: Clock, label: "Availability", value: "Open to opportunities", href: null },
 ];
@@ -116,7 +117,7 @@ export default function ContactPageContent() {
         </div>
 
         {/* Contact Info Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16" data-contact-reveal>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16" data-contact-reveal>
           {contactInfo.map((info) => {
             const Icon = info.icon;
             const Wrapper = info.href ? "a" : "div";

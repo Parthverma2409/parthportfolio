@@ -181,6 +181,14 @@ export default function ContactSection() {
                 >
                   github.com/Parthverma2409
                 </a>
+                <a
+                  href="https://www.linkedin.com/in/parthverma2409"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block hover:text-accent transition-colors"
+                >
+                  linkedin.com/in/parthverma2409
+                </a>
               </div>
             </div>
 

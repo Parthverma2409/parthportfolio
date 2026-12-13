@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Code2, Mail } from "lucide-react";
+import { Briefcase, Code2, Mail } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -23,6 +23,15 @@ export default function Footer() {
             aria-label="GitHub"
           >
             <Code2 size={20} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/parthverma2409"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-500 hover:text-foreground transition-colors"
+            aria-label="LinkedIn"
+          >
+            <Briefcase size={20} />
           </a>
           <a
             href="mailto:parthverma2409@gmail.com"
