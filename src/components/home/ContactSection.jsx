@@ -168,10 +168,10 @@ export default function ContactSection() {
               <h3 className="font-semibold font-display mb-4 text-lg">Let&apos;s Connect</h3>
               <div className="space-y-4 text-slate-400">
                 <a
-                  href="mailto:parthverma2409@gmail.com"
+                  href="mailto:vermaparth2409@gmail.com"
                   className="block hover:text-accent transition-colors"
                 >
-                  parthverma2409@gmail.com
+                  vermaparth2409@gmail.com
                 </a>
                 <a
                   href="https://github.com/Parthverma2409"

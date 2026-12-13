@@ -77,7 +77,7 @@ const faqs = [
 ];
 
 const contactInfo = [
-  { icon: Mail, label: "Email", value: "parthverma2409@gmail.com", href: "mailto:parthverma2409@gmail.com" },
+  { icon: Mail, label: "Email", value: "vermaparth2409@gmail.com", href: "mailto:vermaparth2409@gmail.com" },
   { icon: Briefcase, label: "LinkedIn", value: "parthverma2409", href: "https://www.linkedin.com/in/parthverma2409" },
   { icon: MapPin, label: "Location", value: "India", href: null },
   { icon: Clock, label: "Availability", value: "Open to opportunities", href: null },

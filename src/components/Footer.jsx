@@ -34,7 +34,7 @@ export default function Footer() {
             <Briefcase size={20} />
           </a>
           <a
-            href="mailto:parthverma2409@gmail.com"
+            href="mailto:vermaparth2409@gmail.com"
             className="text-slate-500 hover:text-foreground transition-colors"
             aria-label="Email"
           >
